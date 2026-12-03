@@ -1,4 +1,3 @@
-# Every change needs approval from one of the code owners once code owner
-# review is required on main. An author can't approve their own PR, so a code
-# owner's PR needs the other's approval.
-* @moses-bitnob @nonso-bitnob
+# Every change needs approval from the code owner. An author can't approve
+# their own PR, so the code owner's PRs need an admin override.
+* @moses-bitnob
