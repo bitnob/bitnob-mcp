@@ -21,9 +21,6 @@ export const READ_ONLY_POSTS = new Set([
   "addresses_validate",
   "lightning_decode_payment_request",
   "lightning_preview_payment",
-  "lnurl_decode",
-  "lnurl_encode",
-  "lnurl_resolve",
   "enterprise_post_transactions_estimate_fee",
   "enterprise_post_policies_evaluate",
   "enterprise_post_policies_validate",
@@ -42,7 +39,7 @@ export const WRITING_GETS = new Set([
 export const DESTRUCTIVE_TOOLS = new Set([
   // Money out of a balance or a wallet.
   "cards_create", "cards_balance", "card_wallet_moves_create", "exchange_rates_execute_conversion", "lightning_pay",
-  "lnurl_pay", "lnurl_issue_withdraw", "payouts_finalize", "trading_submit_order", "transfers_create_internal",
+  "payouts_finalize", "trading_submit_order", "transfers_create_internal",
   "withdrawals_create", "enterprise_post_transactions", "enterprise_post_sponsored_transfers",
   "enterprise_post_sponsored_transfers_by_id_submit", "enterprise_post_gasstations_by_id_refill",
   "enterprise_post_gasstations_by_id_sponsor_broadcast", "enterprise_post_consolidation_rules_by_id_run",
@@ -50,7 +47,7 @@ export const DESTRUCTIVE_TOOLS = new Set([
   // Raw node RPC can broadcast transactions.
   "nodes_proxy_rpc", "enterprise_post_rpc_by_chain_network",
   // Freeze, cancel, disable, or change what signing allows.
-  "cards_set_status", "lnurl_cancel_withdraw", "lnurl_disable_domain", "enterprise_post_consolidation_rules_by_id_disable",
+  "cards_set_status", "enterprise_post_consolidation_rules_by_id_disable",
   "enterprise_post_policies_by_id_activate",
   // Replace a secret: the old one stops working.
   "enterprise_post_subscriptions_by_id_rotate_secret", "enterprise_post_webhooks_by_id_rotate_secret",
@@ -85,7 +82,7 @@ export const OPEN_READS = new Set([
   // Business market rates.
   "exchange_rates_get_rate", "exchange_rates_convert", "trading_list_pairs", "trading_get_prices",
   // Business calls that only decode, encode or validate their input.
-  "addresses_validate", "lightning_decode_payment_request", "lnurl_decode", "lnurl_encode", "lnurl_resolve",
+  "addresses_validate", "lightning_decode_payment_request",
   // Enterprise: the API key's own details, and reference lists.
   "enterprise_get_me",
   "enterprise_get_assets", "enterprise_get_assets_chains", "enterprise_get_assets_by_id",

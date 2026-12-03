@@ -87,7 +87,7 @@ On live credentials, reads need `--production`, the same as changes. That covers
 
 To read live data without allowing changes, start the server with `--production` and without `--allow-writes`.
 
-`--list-toolsets` prints every toolset. There's one per area of the API (`addresses`, `cards`, `customers`, `payouts`, `trading`, `virtual-accounts` and more), plus `enterprise-*` toolsets when `BITNOB_ENTERPRISE_API_KEY` is set. The full list is 208 tools, which is more than some clients can load at once, so load only what you need.
+`--list-toolsets` prints every toolset. There's one per area of the API (`addresses`, `cards`, `customers`, `payouts`, `trading`, `virtual-accounts` and more), plus `enterprise-*` toolsets when `BITNOB_ENTERPRISE_API_KEY` is set. The full list is 191 tools, which is more than some clients can load at once, so load only what you need.
 
 Tools always available:
 
