@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+
+  sandbox:
+    name: Sandbox tests
+    # Bitnob keys only accept allowlisted IPs, so this runs only when the
+    # SANDBOX_RUNNER variable names a runner with an allowlisted IP. Secrets
+    # aren't passed to pull requests from forks.
+    if: vars.SANDBOX_RUNNER != '' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ${{ vars.SANDBOX_RUNNER }}
+    timeout-minutes: 5
+    environment: sandbox
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+        env:
+          BITNOB_CLIENT_ID: ${{ secrets.BITNOB_SANDBOX_CLIENT_ID }}
+          BITNOB_CLIENT_SECRET: ${{ secrets.BITNOB_SANDBOX_CLIENT_SECRET }}

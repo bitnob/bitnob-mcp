@@ -1,0 +1,37 @@
+{
+  "name": "@bitnob/mcp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local MCP server for the Bitnob API. Runs on your machine and signs requests locally.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "generate": "node scripts/generate-tools.mjs",
+    "check-tools": "node scripts/generate-tools.mjs --check",
+    "copy-skill": "node scripts/copy-skill.mjs",
+    "build": "tsc && node scripts/bundle.mjs",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.scripts.json",
+    "start": "tsx --env-file-if-exists=.env src/index.ts",
+    "test": "npm run build && node --env-file-if-exists=.env --test test/*.test.mjs",
+    "test:offline": "npm run build && node --test test/offline/*.test.mjs",
+    "smoke": "tsx --env-file-if-exists=.env scripts/sandbox-smoke.ts",
+    "leak-check": "node --test .github/scripts/leak-check.mjs"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@types/node": "^22.20.5",
+    "esbuild": "0.28.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "zod": "^4.6.7"
+  },
+  "bin": {
+    "bitnob-mcp": "dist/index.js"
+  }
+}
